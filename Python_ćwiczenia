@@ -1,58 +1,108 @@
-def pole_prostokata(szerokosc, dlugosc):
-    return szerokosc * dlugosc
+# def pole_prostokata(szerokosc, dlugosc):
+#     return szerokosc * dlugosc
 
 
-print("Pole: ", pole_prostokata(6,9))
+# print("Pole: ", pole_prostokata(6,9))
 
 
-def uczen(imie, wiek=18):
-    return f"Uczeń {imie} ma {wiek} lat"
+# def uczen(imie, wiek=18):
+#     return f"Uczeń {imie} ma {wiek} lat"
 
 
-print(uczen("Adrian", 17))
-print(uczen("Jan"))
+# print(uczen("Adrian", 17))
+# print(uczen("Jan"))
 
 
-def dodaj(a, b):
-    return a + b
+# def dodaj(a, b):
+#     return a + b
 
 
-def odejmij(a, b):
-    return a - b
+# def odejmij(a, b):
+#     return a - b
 
-def pomnoz(a, b):
-    return a * b
+# def pomnoz(a, b):
+#     return a * b
 
-def podziel(a, b):
-    return a / b
-
-
-print("Dodawanie: ", dodaj(5,4))
-print("Odejmowanie: ", odejmij(10,5))
-print("Mnożenie: ", pomnoz(9,7))
-print("Dzielenie: ", podziel(10,5))
+# def podziel(a, b):
+#     return a / b
 
 
+# print("Dodawanie: ", dodaj(5,4))
+# print("Odejmowanie: ", odejmij(10,5))
+# print("Mnożenie: ", pomnoz(9,7))
+# print("Dzielenie: ", podziel(10,5))
 
 
-def cena_biletu(wiek, cena_podstawowa=30):
-    if(wiek < 12):
-        cena_podstawowa = 15
-        print("Cena: ", cena_podstawowa)
-    elif(wiek <= 17):
-        cena_podstawowa = 20
-        print("Cena: ", cena_podstawowa)
-    else:
-        cena_podstawowa = 30
-        print("Cena: ", cena_podstawowa)
-
-print(cena_biletu(18))
 
 
-def produkt(nazwa: str, cena: float, sztuki: int):
-    return cena * sztuki
+# def cena_biletu(wiek, cena_podstawowa=30):
+#     if(wiek < 12):
+#         cena_podstawowa = 15
+#         print("Cena: ", cena_podstawowa)
+#     elif(wiek <= 17):
+#         cena_podstawowa = 20
+#         print("Cena: ", cena_podstawowa)
+#     else:
+#         cena_podstawowa = 30
+#         print("Cena: ", cena_podstawowa)
 
-wartosc = produkt(nazwa="Laptop", cena=6000, sztuki=4)
+# print(cena_biletu(18))
 
 
-print("Wartość produktu:", wartosc)
+# def produkt(nazwa: str, cena: float, sztuki: int):
+#     return cena * sztuki
+
+# wartosc = produkt(nazwa="Laptop", cena=6000, sztuki=4)
+
+
+# print("Wartość produktu:", wartosc)
+
+
+
+def pobierz_oceny():
+    imie = input("Podaj imię ucznia: ")
+
+    oceny = []
+
+    for i in range(5):
+        ocena = float(input(f"Podaj liczbę punktów z {i + 1}. sprawdzianu: "))
+        oceny.append(ocena)
+
+    return imie, oceny
+
+
+def oblicz_srednia():
+    return sum(oceny) / len(oceny)
+
+
+def wyswietl_ocene(srednia):
+     if(srednia >= 90):
+         return 6
+     elif(srednia >= 80):
+         return 5
+     elif(srednia >= 70):
+         return 4
+     elif(srednia >= 60):
+         return 3
+     elif(srednia >= 50):
+         return 2
+     else:
+         return 1   
+
+
+
+def wyswietl_raport(imie,oceny,srednia,ocena):
+    print("Raport Ucznia: ")
+    print(f"Imie: {imie}")
+    print(f"Punkty: {oceny}")
+    print(f"Średnia: {srednia:.2f}")
+    
+def main():
+    imie,oceny = pobierz_oceny()
+    srednia = oblicz_srednia()
+
+
+
+
+
+main()    
