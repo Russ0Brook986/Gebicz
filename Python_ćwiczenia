@@ -1,60 +1,58 @@
-def pole_prostokata(dlugosc, szerokosc):
-    pole = dlugosc * szerokosc
-    print("Pole: ", pole)
-
-pole_prostokata(2, 6)
+def pole_prostokata(szerokosc, dlugosc):
+    return szerokosc * dlugosc
 
 
+print("Pole: ", pole_prostokata(6,9))
 
 
-def uczen(imie, wiek = 18):
-    print("Imie: ",imie, "Wiek: ",wiek)
-
-uczen("Adrian")
-uczen("Adrian")    
+def uczen(imie, wiek=18):
+    return f"Uczeń {imie} ma {wiek} lat"
 
 
-
-def dodaj(a,b):
-    dodawanie = a + b
-    print("Wynik dodawania: " ,dodawanie) 
-dodaj(4, 5)    
+print(uczen("Adrian", 17))
+print(uczen("Jan"))
 
 
-def odejmij(a,b):
-      odejmowanie = a - b
-      print("Wynik odejmowania: " , odejmowanie) 
-odejmij(10, 5)
+def dodaj(a, b):
+    return a + b
 
 
-def pomnoz(a,b):
-     mnozenie = a * b
-     print("Wynik mnożenia: ", mnozenie)
-pomnoz(4, 6)     
+def odejmij(a, b):
+    return a - b
+
+def pomnoz(a, b):
+    return a * b
+
+def podziel(a, b):
+    return a / b
 
 
-def podziel(a,b):
-     dzielenie = a / b 
-     print("Wynik dzielenia: ", dzielenie)
-podziel(6, 3)
-
-
-def cena_biletu(wiek, cena_podstawowa = 30):
-     if(wiek < 12):
-          cena_podstawowa = 15
-          print(cena_podstawowa)
-     elif(wiek >= 12 and wiek <= 17):
-              cena_podstawowa = 20
-              print(cena_podstawowa)
-     else:
-          cena_podstawowa = 30
-          print(cena_podstawowa)
-cena_biletu(18)
+print("Dodawanie: ", dodaj(5,4))
+print("Odejmowanie: ", odejmij(10,5))
+print("Mnożenie: ", pomnoz(9,7))
+print("Dzielenie: ", podziel(10,5))
 
 
 
-def produkt(nazwa_produktu, cena, liczba_sztuk):
-     wynik =  cena * liczba_sztuk
-     print("Wartość produktu: " ,wynik)
 
-produkt(nazwa_produktu = "Mleko", cena = 5, liczba_sztuk = 10)
+def cena_biletu(wiek, cena_podstawowa=30):
+    if(wiek < 12):
+        cena_podstawowa = 15
+        print("Cena: ", cena_podstawowa)
+    elif(wiek <= 17):
+        cena_podstawowa = 20
+        print("Cena: ", cena_podstawowa)
+    else:
+        cena_podstawowa = 30
+        print("Cena: ", cena_podstawowa)
+
+print(cena_biletu(18))
+
+
+def produkt(nazwa: str, cena: float, sztuki: int):
+    return cena * sztuki
+
+wartosc = produkt(nazwa="Laptop", cena=6000, sztuki=4)
+
+
+print("Wartość produktu:", wartosc)
