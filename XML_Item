@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+
+    <EditText
+        android:layout_width="288dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:layout_marginTop="20dp"
+        android:hint="Nazwa pliku" />
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Otwórz" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="227dp"
+        android:layout_marginLeft="-385dp"
+        android:layout_marginTop="65dp"
+        android:text="Otwarte pliki: "
+        android:textStyle="bold"
+        android:textSize="16dp"/>
+    
+    
+    <androidx:recyclerview.widght.RecyclerView
+        />
+    
+    
+    
+    <Button
+        android:layout_width="99dp"
+        android:layout_height="45dp"
+        android:text="Nowy"
+        android:layout_marginTop="680dp"
+        android:layout_marginLeft="-97dp"/>
+    <Button
+        android:layout_width="99dp"
+        android:layout_height="45dp"
+        android:text="Zapisz"
+        android:layout_marginTop="680dp"
+        android:layout_marginLeft="0dp"/>
+    <Button
+        android:layout_width="99dp"
+        android:layout_height="45dp"
+        android:text="Zamknij"
+        android:layout_marginTop="680dp"
+        android:layout_marginLeft="0dp"/>
+    <Button
+        android:layout_width="95dp"
+        android:layout_height="45dp"
+        android:text="Usuń"
+        android:layout_marginTop="680dp"
+        android:layout_marginLeft="0dp"/>
+
+
+</LinearLayout>
