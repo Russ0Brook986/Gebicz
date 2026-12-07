@@ -1,0 +1,236 @@
+XML:
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal"
+    android:background="#F2F4F8">
+
+    <TextView
+        android:id="@+id/tvTytul"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Sortowanie liczb"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#263B60"
+        android:gravity="center"
+        android:layout_marginBottom="30dp"/>
+
+    <TextView
+        android:id="@+id/tvInstrukcja"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Podaj 10 liczb całkowitych"
+        android:textSize="18sp"
+        android:textColor="#333333"
+        android:layout_marginBottom="12dp"/>
+
+    <EditText
+        android:id="@+id/etLiczby"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Np. 5, 12, 3, 8, 20, 1, 15, 7, 10, 4"
+        android:inputType="text"
+        android:minHeight="60dp"
+        android:padding="12dp"
+        android:backgroundTint="#263B60"
+        android:textSize="16sp"/>
+
+    <Button
+        android:id="@+id/btnSortuj"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Sortuj"
+        android:textSize="16sp"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="#263B60"/>
+
+    <Button
+        android:id="@+id/btnWyczysc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Wyczyść"
+        android:textSize="16sp"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="#777777"/>
+
+    <TextView
+        android:id="@+id/tvBlad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="#D32F2F"
+        android:textSize="15sp"
+        android:layout_marginTop="15dp"/>
+
+    <TextView
+        android:id="@+id/tvWynik"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tutaj pojawi się wynik sortowania."
+        android:textSize="18sp"
+        android:textColor="#263B60"
+        android:textStyle="bold"
+        android:padding="16dp"
+        android:layout_marginTop="20dp"
+        android:background="#FFFFFF"/>
+
+</LinearLayout>
+
+
+KONSOLA:
+
+package com.example.sortowanieliczb;
+
+import java.util.Scanner;
+
+public class SortowanieBabelkowe {
+
+    int[] liczby = new int[10];
+
+
+    public void wczytajDane() {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Podaj 10 liczb:");
+
+        for (int i = 0; i < 10; i++) {
+            liczby[i] = scanner.nextInt();
+        }
+    }
+
+
+    public void sortuj() {
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9 - i; j++) {
+
+                if (liczby[j] < liczby[j + 1]) {
+                    int temp = liczby[j];
+
+                    liczby[j] = liczby[j + 1];
+
+                    liczby[j + 1] = temp;
+                }
+            }
+        }
+    }
+
+
+    public void wyswietl() {
+        System.out.println("Liczby posortowane malejaco:");
+
+        for (int i = 0; i < 10; i++) {
+            System.out.print(liczby[i] + " ");
+        }
+    }
+
+    public static void main(String[] args) {
+        SortowanieBabelkowe program = new SortowanieBabelkowe();
+
+        program.wczytajDane();
+        program.sortuj();
+        program.wyswietl();
+    }
+}
+
+
+
+SORTOWANIE: 
+
+package com.example.sortowanieliczb;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText etLiczby;
+    Button btnSortuj, btnWyczysc;
+    TextView tvWynik, tvBlad;
+
+    int[] liczby = new int[10];
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+
+        etLiczby = findViewById(R.id.etLiczby);
+        btnSortuj = findViewById(R.id.btnSortuj);
+        btnWyczysc = findViewById(R.id.btnWyczysc);
+        tvWynik = findViewById(R.id.tvWynik);
+        tvBlad = findViewById(R.id.tvBlad);
+
+
+        btnSortuj.setOnClickListener(v -> {
+
+            String tekst = etLiczby.getText().toString();
+
+            if (tekst.isEmpty()) {
+                tvBlad.setText("Podaj 10 liczb!");
+                tvWynik.setText("");
+                return;
+            }
+
+
+            String[] tablica = tekst.split(" ");
+
+            if (tablica.length != 10) {
+                tvBlad.setText("Musisz podac dokladnie 10 liczb!");
+                tvWynik.setText("");
+                return;
+            }
+
+
+            try {
+                for (int i = 0; i < 10; i++) {
+                    liczby[i] = Integer.parseInt(tablica[i]);
+                }
+            } catch (NumberFormatException e) {
+                tvBlad.setText("Wpisz tylko liczby calkowite!");
+                tvWynik.setText("");
+                return;
+            }
+
+
+            for (int i = 0; i < 9; i++) {
+                for (int j = 0; j < 9 - i; j++) {
+
+                    if (liczby[j] < liczby[j + 1]) {
+                        int temp = liczby[j];
+                        liczby[j] = liczby[j + 1];
+                        liczby[j + 1] = temp;
+                    }
+                }
+            }
+
+
+            String wynik = "";
+
+            for (int i = 0; i < 10; i++) {
+                wynik = wynik + liczby[i] + " ";
+            }
+
+            tvWynik.setText("Wynik sortowania:\n" + wynik);
+            tvBlad.setText("");
+        });
+
+
+        btnWyczysc.setOnClickListener(v -> {
+
+            etLiczby.setText("");
+            tvWynik.setText("");
+            tvBlad.setText("");
+        });
+    }
+}
